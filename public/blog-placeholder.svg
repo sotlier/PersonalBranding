@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+    <title id="title">Blog placeholder</title>
+    <desc id="description">Abstract warm shapes and a sample article label.</desc>
+    <defs>
+        <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4f3b15"/>
+            <stop offset="1" stop-color="#b75b35"/>
+        </linearGradient>
+    </defs>
+    <rect width="1200" height="675" fill="url(#background)"/>
+    <circle cx="1010" cy="120" r="240" fill="#ffd482" opacity=".2"/>
+    <circle cx="900" cy="610" r="280" fill="#fff" opacity=".1"/>
+    <rect x="775" y="165" width="250" height="330" rx="24" fill="#fff" opacity=".84"/>
+    <rect x="820" y="220" width="160" height="22" rx="11" fill="#4f3b15" opacity=".8"/>
+    <rect x="820" y="270" width="160" height="14" rx="7" fill="#b75b35" opacity=".55"/>
+    <rect x="820" y="306" width="130" height="14" rx="7" fill="#b75b35" opacity=".4"/>
+    <rect x="820" y="358" width="160" height="14" rx="7" fill="#b75b35" opacity=".4"/>
+    <rect x="820" y="394" width="145" height="14" rx="7" fill="#b75b35" opacity=".4"/>
+    <text x="110" y="375" fill="#fff" font-family="system-ui, sans-serif" font-size="60" font-weight="700">ARTICLE</text>
+    <text x="114" y="430" fill="#ffe4bd" font-family="system-ui, sans-serif" font-size="26">Sample blog cover</text>
+</svg>

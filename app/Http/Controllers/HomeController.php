@@ -2,15 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Experience;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
     public function __invoke(): View
     {
-        $instagramUrl = config('personal_branding.instagram_url');
-        $instagramUsername = config('personal_branding.instagram_username');
-
         $profile = [
             'name' => 'Ardy',
             'avatar' => 'https://softpfp.com/wp-content/uploads/2026/06/Funny-profile-pictures-pinterest-1.webp',
@@ -33,32 +31,16 @@ class HomeController extends Controller
                 ['name' => 'REST APIs', 'level' => 70],
                 ['name' => 'Git & Collaboration', 'level' => 70],
             ],
-            'experiences' => [
-                [
-                    'role' => 'Mandarin Teacher',
-                    'company' => 'AI-XIN MANDARIN SCHOOL',
-                    'period' => '2009 - 2009',
-                    'description' => 'Taught Mandarin at AI-XIN MANDARIN SCHOOL.',
-                ],
-                [
-                    'role' => 'Executive Marketing',
-                    'company' => 'PT. TIGA DUA PROPERTY',
-                    'period' => '2009 - 2010',
-                    'description' => 'Worked in executive marketing at PT. TIGA DUA PROPERTY.',
-                ],
-                [
-                    'role' => 'Founder & Owner',
-                    'company' => 'Candice Wholesale Denim Trading Company',
-                    'period' => '2012 - Present',
-                    'description' => 'Developing and operating my own wholesale denim trading company.',
-                ],
-            ],
         ];
 
         return view('home', [
             'profile' => $profile,
-            'instagramUrl' => $instagramUrl,
-            'instagramUsername' => $instagramUsername,
+            'instagramUrl' => config('personal_branding.instagram_url'),
+            'instagramUsername' => config('personal_branding.instagram_username'),
+            'experiences' => Experience::query()
+                ->orderByDesc('start_date')
+                ->orderByDesc('id')
+                ->get(),
         ]);
     }
 }

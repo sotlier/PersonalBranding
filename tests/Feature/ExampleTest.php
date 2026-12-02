@@ -22,7 +22,6 @@ test('the education page renders all four education cards', function () {
             '<footer',
             'href="https://github.com/sotlier/"',
             'href="https://www.linkedin.com/in/itsardy/"',
-            'href="https://www.instagram.com/candice_pgmta/"',
         ], false);
 });
 
@@ -48,10 +47,18 @@ test('the certificates page shows both course certificates', function () {
         ->assertSee('certificate-files/digital-marketing-preview.png');
 });
 
-test('the footer uses the configured social profile links', function () {
+test('the public navigation includes projects blog instagram and contact sections', function () {
     $response = $this->get('/');
 
     $response->assertStatus(200)
+        ->assertSee(route('projects.index'), false)
+        ->assertSee(route('blogs.index'), false)
+        ->assertSee('href="https://www.instagram.com/candice_pgmta/"', false)
+        ->assertSee('href="#contact"', false)
+        ->assertSee('id="contact"', false)
+        ->assertSee('id="instagram"', false)
+        ->assertSee('Contact Me')
+        ->assertSee('Follow on Instagram')
         ->assertSeeInOrder([
             '<footer',
             'href="https://github.com/sotlier/"',
